@@ -1,0 +1,39 @@
+<h1>Mobile data computer (MDC)</h1>
+
+<p>
+<span style="color: red" id="form-error"></span>
+</p>
+
+<form target="display-iframe" action="/configure-display-iframe" method="post" onsubmit="return checkForm()">
+    Patrol ID:<br>
+    <input type="text" name="patrolId" id="patrolId">
+    <br>
+    <br>
+    <input type="submit" value="Configure display for patrol">
+    <br>
+    <br>
+    </form> 
+
+<iframe name="display-iframe"
+    src="/initial-iframe-contents.html"
+    width="600"
+    height="600"
+    frameborder="10"
+    title="Patrol-car display">
+</iframe>
+    
+<script>
+function checkForm() {
+    var s = "";
+    var unElt = document.getElementById("patrolId");
+    var patrolId = unElt.value.replace(/^\s+/,"").replace(/\s+$/,"");
+    unElt.value = patrolId;
+    if (patrolId == "") {
+        s += "Please enter the patrol ID<br>";
+    };
+    if (s) {
+        document.getElementById("form-error").innerHTML = s;
+        return false;
+    }
+}
+</script>

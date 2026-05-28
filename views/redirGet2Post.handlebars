@@ -1,0 +1,28 @@
+<script type="module">
+
+function post(url, params) {
+    const form = document.createElement("form");
+    form.setAttribute("method", "post");
+    form.setAttribute("action", url);
+    for(let key in params) {
+        if(params.hasOwnProperty(key)) {
+            const hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", key);
+            hiddenField.setAttribute("value", params[key]);
+            form.appendChild(hiddenField);
+        }
+    }
+    document.body.appendChild(form);
+    // form.submit();
+    window.onload = function () { form.submit(); }; // to bypass the Firefox bug
+}
+
+post ("https://v5-ci.pomcor.com/cred-request", {
+    sessionId: "{{sessionId}}",
+    credType: "{{credType}}",
+    challenge_hex: "{{challenge_hex}}",
+    callbackEndpoint: "{{callbackEndpoint}}"
+});
+
+</script>

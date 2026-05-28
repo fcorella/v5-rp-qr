@@ -1,0 +1,39 @@
+<div style="margin-left: auto; margin-right: auto; max-width: 600px;">
+
+<h1 style="text-align: center">Driver's license demo</h1>
+
+<h3>Demo setup</h3>
+
+<p>This page has a setup script that creates four windows:</p>
+
+<ul>
+
+<li>A window simulating the Mobile Data Computer (MDC) of the patrol
+car.  </li>
+
+<li>A window simulating the mobile browser that the driver uses to
+scan the QR code.  </li>
+
+<li>A window simulating the home page of the police offer in the
+police department web site, which the officer can use to print a
+static QR code.  </li>
+
+<li>A window simulating the printer user to print the QR code, and the
+output of the printer </li>
+
+</ul>
+
+<br>
+
+<button onclick="setup()">Run the setup script</button>
+
+</div>
+
+<script>
+function setup() {
+    window.open('/mdc-popup.html', 'mdc', 'width=650,height=500,left=150,top=50');
+    window.open('/initial-phone-popup.html', 'phone', 'width=650,height=500,left=100,top=100');
+    window.open('/officer-home-page.html', 'home', 'width=650,height=500,left=50,top=150');
+    window.open('/initial-printer-popup.html', 'printer', 'width=350,height=450,left=850,top=150');
+}
+</script>

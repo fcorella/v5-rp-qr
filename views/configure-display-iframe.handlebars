@@ -1,0 +1,50 @@
+<p>Licenses presented for patrol Id <strong>{{patrolId}}</strong> are shown here</p>
+
+<div id="licenses"></div>
+
+<script type="module">
+import {
+    jsonUtilsHex2String_four_spaces
+} from "./json-utils.js";
+
+const period = 5000; // five seconds
+const pollURL = "https://v5-rp-qr.pomcor.com/firstOfNewCertsForPatrolId?patrolId={{patrolId}}";
+const div_licenses = document.getElementById('licenses');
+let latestSessionId = 0;
+
+function addDatedCertToLicenses(cert_hex, sessionId) {
+    const date = new Date(Number(sessionId));
+    const cert_string_four_spaces = jsonUtilsHex2String_four_spaces(cert_hex);
+    const datedCert = "<pre>" +
+    "<details>" +
+    "<summary>" + date + "</summary>" +
+    cert_string_four_spaces +
+    "</details>"
+    "</pre>";
+    div_licenses.insertAdjacentHTML('afterend',datedCert);
+}
+
+async function pollCertsForPatrolId(pollURL) {
+    try {
+        const updatedPollURL = `${pollURL}&latestSessionId=${latestSessionId}`;
+        const response = await fetch(updatedPollURL);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+	if (response.status == 204) {
+            setTimeout(() => pollCertsForPatrolId(pollURL), period);
+	    return;
+	}
+	const data = await response.json();
+	const { cert_hex, sessionId } = data;
+        addDatedCertToLicenses(cert_hex, sessionId);
+        latestSessionId = sessionId;
+        pollCertsForPatrolId(pollURL); // in case there are multiple new certs
+    } catch (error) {
+      console.error('Error polling for certificate:', error);
+    }
+};
+
+pollCertsForPatrolId(pollURL);
+
+</script>

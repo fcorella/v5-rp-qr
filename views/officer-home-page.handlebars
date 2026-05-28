@@ -1,0 +1,56 @@
+<h1>Officer home page</h1>
+
+<p>This is the home page of the police officer.  </p>
+
+<p>Here you can enter a patrol ID and print a static QR code with a
+URL that has the patrol ID as its only parameter.  It is assumed that
+a unique ID is assigned by the police department to each patrol and
+given to the officer who will go on the patrol.  Printing the QR code
+is simulated by displaying it on a separate browser tab.</p>
+
+<p>Before going on patrol the officer will take a batch of QR codes,
+all with the same patrol ID, printed on physical media large enough to
+be shown to the driver from a safe distance.  The officer will then
+configure the patrol-car equipment by manually entering the patrol ID
+on the equipment.  In this demo, the equipment is simulated by a
+separate browser tab.  </p>
+
+<p>When a driver scans the QR code, the credential in the mobile
+browser is added to a list of credentials that are displayed on the
+patrol-car equipment if the officer has configured the equipment with
+the ID.  </p>
+
+<p> If two cars are speeding next to each other and the officer stops
+them both, the officer can ask both drivers to scan the same static QR
+code and their licenses are both added to the list.  </p>
+
+<p>
+<span style="color: red" id="form-error"></span>
+</p>
+
+<form target="printer" action="/print-qr-code" method="post" onsubmit="return checkForm()">
+    Patrol ID:<br>
+    <input type="text" name="patrolId" id="patrolId">
+    <br>
+    <br>
+    <input type="submit" value="Print QR code">
+    <br>
+    <br>
+    </form> 
+
+<script>
+function checkForm() {
+    var s = "";
+
+    var unElt = document.getElementById("patrolId");
+    var patrolId = unElt.value.replace(/^\s+/,"").replace(/\s+$/,"");
+    unElt.value = patrolId;
+    if (patrolId == "") {
+        s += "Please enter the patrol ID<br>";
+    };
+    if (s) {
+        document.getElementById("form-error").innerHTML = s;
+        return false;
+    }
+}
+</script>
